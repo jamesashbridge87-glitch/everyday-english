@@ -427,11 +427,6 @@ body {
     margin-bottom: var(--spacing-md);
 }
 
-.form-success #pdf-download-btn {
-    margin: var(--spacing-md) 0;
-    text-decoration: none;
-}
-
 .form-success .success-bridge {
     font-size: 0.9rem;
     color: var(--light-grey);

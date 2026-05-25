@@ -136,22 +136,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <!-- Success (shown after submit) -->
             <div class="email-capture" id="success-section" style="display: none;">
                 <div class="form-success">
+                    <div class="success-emoji">📬</div>
                     <h3 class="success-headline">You're in, mate.</h3>
-                    <p class="success-subheadline">Your Small Talk Survival Guide is ready below.</p>
-                    <a id="pdf-download-btn"
-                       href="https://drive.google.com/file/d/1fxfFPcZNE8eWDHkOhC2XfYfMb2SoGp9L/view?usp=sharing"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="btn btn-secondary btn-large btn-glow">
-                        📥 Open Your Guide Now
-                        <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </a>
+                    <p class="success-subheadline">Your Small Talk Survival Guide is on its way to your inbox right now.</p>
                     <p class="success-bridge">
-                        Reading the guide is step one.<br>
-                        Using it next Monday morning when someone says "how was your weekend?" at the kettle, that's step two.<br><br>
-                        A copy's also on its way to your inbox from Your Aussie Uncle, check your inbox (and spam folder, just in case).
+                        Head to your email and open the message from Your Aussie Uncle. Tap the button inside and your guide's right there waiting.<br><br>
+                        Can't spot it in a couple of minutes? Have a quick look in your spam or promotions folder, it sometimes hides in there.<br><br>
+                        Reading the guide is step one. Using it next Monday when someone says "how was your weekend?" at the kettle, that's step two.
                     </p>
                 </div>
             </div>
@@ -256,23 +247,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 errorEl.style.display = 'block';
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalHTML;
-            }
-        });
-
-        document.getElementById('pdf-download-btn').addEventListener('click', () => {
-            if (typeof fbq === 'function') {
-                fbq('track', 'ViewContent', Object.assign({
-                    content_name: 'Small Talk Survival Guide',
-                    content_category: 'Lead Magnet',
-                    content_ids: ['small-talk-survival-guide']
-                }, utmParams));
-            }
-            if (typeof gtag === 'function') {
-                gtag('event', 'file_download', Object.assign({
-                    file_name: 'Small Talk Survival Guide.pdf',
-                    link_url: 'https://drive.google.com/file/d/1fxfFPcZNE8eWDHkOhC2XfYfMb2SoGp9L/view',
-                    content_name: 'Small Talk Survival Guide'
-                }, utmParams));
             }
         });
     </script>
