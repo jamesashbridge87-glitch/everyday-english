@@ -1,9 +1,10 @@
 /**
  * Vercel Serverless Function — ConvertKit Subscriber Proxy
- * Uses v3 API with public api_key for form subscriptions.
+ * Uses the v3 API with the server-side api_secret (same pattern as the
+ * slang app's proxy) — the public api_key is not used here.
  */
 
-const CONVERTKIT_API_KEY = process.env.CONVERTKIT_API_KEY;
+const CONVERTKIT_API_SECRET = process.env.CONVERTKIT_API_SECRET;
 const CONVERTKIT_FORM_ID = process.env.CONVERTKIT_FORM_ID || '9135329';
 
 export default async function handler(req, res) {
@@ -26,8 +27,8 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Email is required' });
     }
 
-    if (!CONVERTKIT_API_KEY) {
-        console.error('CONVERTKIT_API_KEY not configured');
+    if (!CONVERTKIT_API_SECRET) {
+        console.error('CONVERTKIT_API_SECRET not configured');
         return res.status(500).json({ error: 'Server configuration error' });
     }
 
@@ -46,7 +47,7 @@ export default async function handler(req, res) {
 
     try {
         const ckBody = {
-            api_key: CONVERTKIT_API_KEY,
+            api_secret: CONVERTKIT_API_SECRET,
             email,
             first_name: first_name || ''
         };
