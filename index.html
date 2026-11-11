@@ -29,7 +29,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Non-blocking: Google Fonts is blocked in mainland China, and a render-blocking
+         stylesheet there leaves the page blank until it times out. The system stack covers it. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
     <link rel="stylesheet" href="style.css">
 
@@ -37,30 +40,13 @@
     <script src="//widget.manychat.com/4146884_88ca9.js" defer="defer"></script>
     <script src="https://mccdn.me/assets/js/widget.js" defer="defer"></script>
 
-    <!-- Meta Pixel -->
-    <script>
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '1414360586898639');
-        fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-        src="https://www.facebook.com/tr?id=1414360586898639&ev=PageView&noscript=1"
-    /></noscript>
-
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JPPBPVVNYN"></script>
+    <!-- Meta Pixel 1414360586898639 and the GA4 Google tag G-JPPBPVVNYN are both loaded by
+         GTM-NGSF49PW above (12 Nov 2026: the inline copies made them load twice: Meta logged
+         "Duplicate Pixel ID" and gtag/js was fetched twice). Only the gtag() stub stays, so the
+         generate_lead event below queues into the shared dataLayer for GTM's Google tag. -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-JPPBPVVNYN');
     </script>
 
     <!-- Microsoft Clarity -->
@@ -78,91 +64,73 @@
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
     <div class="container">
-        <div class="brand">
-            <img src="assets/logo.png" alt="Your Aussie Uncle" class="brand-logo">
-        </div>
+        <main class="landing-content">
+            <!-- 12 Nov 2026 mobile rebuild: the form sits on the first screen inside the
+                 Instagram/WeChat in-app browser (~530px visible). Proof and contents go below it. -->
+            <img src="assets/jimbo.jpg" alt="Jimbo from Your Aussie Uncle" class="landing-avatar-img" width="64" height="64">
 
-        <div class="landing-content">
-            <div class="landing-avatar">
-                <img src="assets/jimbo.jpg" alt="Jimbo from Your Aussie Uncle" class="landing-avatar-img">
-            </div>
-
-            <h1 class="headline">Tired of awkward silences with Australians?</h1>
-            <p class="subheadline">Get the free guide with the exact phrases Aussies use to start conversations, keep them going, and leave without it getting weird.</p>
-
-            <!-- Social Proof Banner -->
-            <div class="social-proof-banner">
-                <div class="sp-item">
-                    <span class="sp-icon">🎓</span>
-                    <span class="sp-text"><strong>10,000+</strong> students taught</span>
-                </div>
-                <div class="sp-item">
-                    <span class="sp-icon">🌍</span>
-                    <span class="sp-text"><strong>580k+</strong> followers across our English, Chinese and Vietnamese channels</span>
-                </div>
-                <div class="sp-item">
-                    <span class="sp-icon">📜</span>
-                    <span class="sp-text"><strong>TEFL</strong> certified</span>
-                </div>
-                <div class="sp-item">
-                    <span class="sp-icon">🇦🇺</span>
-                    <span class="sp-text"><strong>Born & raised</strong> Aussie</span>
-                </div>
-            </div>
+            <h1 class="headline">Tired of awkward silences <span class="headline-accent">at work?</span></h1>
+            <p class="subheadline">Free guide: the exact phrases Aussies use to start a chat, keep it going and finish it politely.</p>
+            <p class="subheadline-zh" id="subheadline-zh" lang="zh-Hans" hidden>免费《澳洲闲聊指南》：澳洲同事每天在用的开场白、接话和收尾句。（指南为英文）</p>
 
             <!-- Email Capture (hidden after submit) -->
-            <div class="email-capture" id="email-capture">
-                <h3 class="email-headline">Grab the free Small Talk Survival Guide</h3>
-                <ul class="email-benefits">
-                    <li>Start conversations with anyone without freezing up</li>
-                    <li>Feel confident chatting at BBQs, cafes, and the school pickup</li>
-                    <li>Never get stuck in an awkward silence again</li>
-                    <li>Know what Aussies love talking about (and what to never bring up)</li>
-                </ul>
-                <form id="email-form" class="email-form">
-                    <input type="text" id="user-name" placeholder="First Name" required>
-                    <input type="email" id="user-email" placeholder="Email Address" required>
-                    <button type="submit" class="btn btn-secondary btn-large btn-glow">
+            <section class="email-capture" id="email-capture" aria-label="Get the free guide">
+                <form id="email-form" class="email-form" novalidate>
+                    <label class="sr-only" for="user-name">First name</label>
+                    <input type="text" id="user-name" name="first_name" placeholder="First name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required>
+                    <label class="sr-only" for="user-email">Email address</label>
+                    <input type="email" id="user-email" name="email" placeholder="Email address" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" required>
+                    <button type="submit" class="btn btn-secondary btn-large">
                         Send Me the Free Guide
-                        <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M5 12h14M12 5l7 7-7 7"/>
                         </svg>
                     </button>
                 </form>
-                <p class="form-error" id="form-error"></p>
-                <p class="social-proof">Join 10,000+ people learning real Aussie English</p>
-            </div>
+                <p class="form-error" id="form-error" role="alert" aria-live="assertive"></p>
+                <p class="form-reassure">100% free · No spam · Unsubscribe anytime</p>
+            </section>
 
             <!-- Success (shown after submit) -->
-            <div class="email-capture" id="success-section" style="display: none;">
-                <div class="form-success">
-                    <div class="success-emoji">📬</div>
-                    <h3 class="success-headline">You're in, mate.</h3>
-                    <p class="success-subheadline">Your Small Talk Survival Guide is on its way to your inbox right now.</p>
-                    <p class="success-bridge">
-                        Head to your email and open the message from Your Aussie Uncle. Tap the button inside and your guide's right there waiting.<br><br>
-                        Can't spot it in a couple of minutes? Have a quick look in your spam or promotions folder, it sometimes hides in there.<br><br>
-                        Reading the guide is step one. Using it next Monday when someone says "how was your weekend?" at the kettle, that's step two.
-                    </p>
-                </div>
-            </div>
+            <section class="email-capture success-card" id="success-section" hidden aria-live="polite">
+                <h2 class="success-headline">You’re in, mate.</h2>
+                <p class="success-sent">Your guide is on its way to <strong id="sent-to"></strong></p>
 
-            <div class="trust-badges">
-                <span class="trust-item">✓ 100% free</span>
-                <span class="trust-item">✓ No spam</span>
-                <span class="trust-item">✓ Unsubscribe anytime</span>
-            </div>
+                <p class="starter-intro">Here are 3 to try this week:</p>
+                <ol class="starter-phrases">
+                    <li><span class="starter-when">Monday, at the kettle</span><span class="starter-say">“Get up to much on the weekend?”</span></li>
+                    <li><span class="starter-when">Walking out of a long meeting</span><span class="starter-say">“That meeting was long, wasn’t it?”</span></li>
+                    <li><span class="starter-when">Wrapping up a chat</span><span class="starter-say">“Right, I’ll let you get back to it.”</span></li>
+                </ol>
 
-            <!-- Urgency Element -->
-            <div class="urgency-banner">
-                <span class="urgency-dot"></span>
-                <span class="urgency-text"><strong>New guide</strong> just released March 2026</span>
-            </div>
-        </div>
+                <p class="success-next">The rest is in the guide: safe topics, the ones to skip, and more ways to start and finish a chat. Open the email from Your Aussie Uncle and tap the button inside.</p>
+                <p class="success-next">Can’t see it in a couple of minutes? Check your spam or promotions folder.</p>
+                <button type="button" class="link-btn" id="wrong-email">Wrong email? Fix it</button>
+            </section>
 
-        <div class="landing-footer">
+            <section class="inside" aria-labelledby="inside-title">
+                <h2 class="inside-title" id="inside-title">What’s inside</h2>
+                <ul class="email-benefits">
+                    <li>Openers for the office kitchen and Monday mornings, like “Get up to much on the weekend?”</li>
+                    <li>The little tags Aussies add to keep a chat going: “…hey?” and “…wasn’t it?”</li>
+                    <li>Safe topics at work, and the ones to skip (like salary)</li>
+                    <li>Polite ways to wrap up, like “Right, I’ll let you get back to it.”</li>
+                </ul>
+            </section>
+
+            <!-- Social proof: 2x2, wraps on any width (was nowrap and pushed the page to 679px) -->
+            <ul class="social-proof-banner" aria-label="About Jimbo">
+                <li class="sp-item"><strong>10,000+</strong><span>students taught</span></li>
+                <li class="sp-item"><strong>580k+</strong><span>followers in English, <span class="keep" lang="zh-Hans">中文</span> and <span class="keep" lang="vi">Tiếng Việt</span></span></li>
+                <li class="sp-item"><strong>TEFL</strong><span>certified teacher</span></li>
+                <li class="sp-item"><strong>Born &amp; raised</strong><span>Aussie</span></li>
+            </ul>
+        </main>
+
+        <footer class="landing-footer">
+            <img src="assets/logo.png" alt="Your Aussie Uncle" class="brand-logo" width="56" loading="lazy">
             <p>Created by Your Aussie Uncle Jimbo</p>
-        </div>
+        </footer>
     </div>
 
     <script>
@@ -190,6 +158,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         const utmParams = captureUtmParams();
 
+        // One Chinese line for Chinese-speaking visitors (browser language, or arriving from
+        // the AODABAI / WeChat / RedNote channels). Everyone else sees the English page only.
+        (function () {
+            const lang = (navigator.language || '').toLowerCase();
+            const src = (utmParams.utm_source || '').toLowerCase();
+            const camp = (utmParams.utm_campaign || '').toLowerCase();
+            if (lang.startsWith('zh') || src === 'wechat_channels' || src === 'xiaohongshu' || camp.indexOf('aodabai') !== -1) {
+                document.getElementById('subheadline-zh').hidden = false;
+            }
+        })();
+
+        const captureEl = document.getElementById('email-capture');
+        const successEl = document.getElementById('success-section');
+
+        document.getElementById('wrong-email').addEventListener('click', () => {
+            successEl.hidden = true;
+            captureEl.hidden = false;
+            const emailInput = document.getElementById('user-email');
+            emailInput.focus();
+            emailInput.select();
+        });
+
         document.getElementById('email-form').addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -200,6 +190,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const originalHTML = submitBtn.innerHTML;
 
             errorEl.style.display = 'none';
+
+            // novalidate on the form, so check here and say exactly what's wrong.
+            if (!name) {
+                errorEl.textContent = 'Please add your first name.';
+                errorEl.style.display = 'block';
+                document.getElementById('user-name').focus();
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                errorEl.textContent = 'That email doesn\'t look right. Please check it and try again.';
+                errorEl.style.display = 'block';
+                document.getElementById('user-email').focus();
+                return;
+            }
+
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<span>Sending...</span>';
 
@@ -210,7 +215,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     body: JSON.stringify({
                         email: email,
                         first_name: name,
-                        tags: ['lead-magnet-small-talk-guide'],
+                        // (12 Nov 2026) The old `tags` field was dropped: /api/subscribe never
+                        // read it. Kit form 9135329 applies the small talk tags itself.
                         utm: utmParams,
                         referrer: document.referrer || ''
                     })
@@ -235,15 +241,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         }, utmParams));
                     }
 
-                    document.getElementById('email-capture').style.display = 'none';
-                    document.getElementById('success-section').style.display = 'block';
-                    document.getElementById('success-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    document.getElementById('sent-to').textContent = email;
+                    captureEl.hidden = true;
+                    successEl.hidden = false;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalHTML;
+                    successEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 } else {
                     throw new Error(data.error || 'Something went wrong');
                 }
             } catch (error) {
                 console.error('Subscribe error:', error);
-                errorEl.textContent = 'Something went wrong. Please try again.';
+                errorEl.textContent = navigator.onLine === false
+                    ? 'You seem to be offline. Check your connection and tap the button again.'
+                    : 'That didn\'t go through. Please tap the button again, or try again in a minute.';
                 errorEl.style.display = 'block';
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalHTML;
